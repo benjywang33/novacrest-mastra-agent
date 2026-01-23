@@ -4,12 +4,16 @@ import { PinoLogger } from '@mastra/loggers';
 import { LibSQLStore } from '@mastra/libsql';
 import { Observability, DefaultExporter, CloudExporter, SensitiveDataFilter } from '@mastra/observability';
 import { weatherWorkflow } from './workflows/weather-workflow';
+import { crawlWorkflow } from './workflows/crawl_workflow';
 import { weatherAgent } from './agents/weather-agent';
+import { searchAgent } from './agents/search_agent';
 import { toolCallAppropriatenessScorer, completenessScorer, translationScorer } from './scorers/weather-scorer';
+import { firecrawlScrape } from './tools/firecrawl';
 
 export const mastra = new Mastra({
-  workflows: { weatherWorkflow },
-  agents: { weatherAgent },
+  workflows: { weatherWorkflow, crawlWorkflow },
+  agents: { weatherAgent, searchAgent },
+  tools: { firecrawlScrape },
   scorers: { toolCallAppropriatenessScorer, completenessScorer, translationScorer },
   storage: new LibSQLStore({
     id: "mastra-storage",

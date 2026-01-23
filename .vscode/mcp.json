@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"@mastra/mcp-docs-server@latest": {
+			"url": "@mastra/mcp-docs-server@latest",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}
